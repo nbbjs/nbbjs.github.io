@@ -131,8 +131,8 @@
     .app-credit{position:relative;margin:10px 0 0;color:var(--mute);font-size:12px;line-height:1.6}
     .chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px;position:relative}
     .chips span{font-size:12px;font-weight:600;color:var(--ink2);background:var(--surf);border:1px solid var(--line);padding:5px 10px;border-radius:9px}
-    .app-links{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:24px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;font-weight:650}
-    .app-links-left,.app-links-right{display:flex;align-items:center;gap:16px}
+    .app-links{position:relative;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:24px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;font-weight:650}
+    .app-links-left,.app-links-right{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
     .app-links a{color:var(--ink2)}
     .app-links a:hover{color:var(--brand)}
     .detail-link{border:0;background:transparent;color:var(--brand-deep);font-weight:750;padding:6px 0;display:inline-flex;align-items:center;gap:4px}
@@ -388,7 +388,7 @@
             <p class="app-credit">备注：小米和 OPPO 便签导入参考了「弄文笔记」的代码。</p>
             <div class="chips"><span>卡片墙</span><span>插件扩展</span><span>备份恢复</span><span>深色模式</span></div>
             <div class="app-links">
-              <div class="app-links-left"><a href="https://github.com/nbbjs/memopad" target="_blank" rel="noopener">源码</a><a href="https://github.com/nbbjs/memopad/releases" target="_blank" rel="noopener">Release 记录</a></div>
+              <div class="app-links-left"><a href="https://github.com/nbbjs/memopad" target="_blank" rel="noopener">源码</a><a href="https://github.com/nbbjs/memopad/releases" target="_blank" rel="noopener">Release 记录</a><a href="https://github.com/nbbjs/memopad-plugins" target="_blank" rel="noopener">插件仓库</a></div>
               <button type="button" class="detail-link" data-open-app="memopad">查看详情 <span>›</span></button>
             </div>
             <div class="preview-band" aria-hidden="true">
@@ -548,10 +548,11 @@
         ],
         fpk:'MemoPad-v2.3.11-x86.fpk', image:'memopad-2.3.11-image.tar.gz', yml:'MemoPad-docker-compose.yml',
         sizes:['56.2 MiB','56.1 MiB','637 B'],
-        hashes:['3b47ba019a732b32ef9b429f30ff44f61520f9c6d7317b8a9e69471626fda025','7f37005f1904bea99855fc7665a3ea24c903846a588b3848a2e2f09c9a094bd0','Compose 文本文件，下载后可直接查看'],
+        hashes:['0e906cb2db75c427196cc102730a6589b6416863efd9122e552e1cfe63d2f6c3','7f37005f1904bea99855fc7665a3ea24c903846a588b3848a2e2f09c9a094bd0','Compose 文本文件，下载后可直接查看'],
         dockerSteps:'# 1. 导入离线镜像\ndocker load -i memopad-2.3.11-image.tar.gz\n# 2. 用同目录的 yml 启动\ndocker compose -f MemoPad-docker-compose.yml up -d',
         tip:'启动后打开 http://<NAS-IP>:3000。便签库与附件都在当前目录的 ./data 中，定期备份这一份就够；./plugins 用于放置扩展插件。',
         credit:'小米和 OPPO 便签导入参考了「弄文笔记」的代码，在此致谢。',
+        plugins:{repo:'https://github.com/nbbjs/memopad-plugins',guide:'https://github.com/nbbjs/memopad-plugins/blob/main/docs/plugin-guide.md',aiSpec:'https://github.com/nbbjs/memopad-plugins/blob/main/docs/plugin-ai-spec.md',release:'https://github.com/nbbjs/memopad-plugins/releases/tag/release-2026.12.26'},
         license:'MemoPad 使用 MIT + NO CLAUDE License（MITNC-1.0），完整条款见仓库 LICENSE 文件。'
       },
       feeders: {
@@ -575,7 +576,7 @@
         ],
         fpk:'Feeders-v0.1.7-x86.fpk', image:'feeders-0.1.7-image.tar.gz', yml:'Feeders-docker-compose.yml',
         sizes:['212.4 MiB','213.9 MiB','902 B'],
-        hashes:['1d7bf383541d740264e9fc04d1de4d5ff1cd246b334d0d65dec764aca417216d','fbc320769b02a7459b1bf4165a1a11e62270e1f57043a31834e3f6dccf63a0bf','Compose 文本文件，下载后可直接查看'],
+        hashes:['bea57da0f825f9f21b1698d73f23a1c76449de76da8e895802fbb2be8a0f7183','fbc320769b02a7459b1bf4165a1a11e62270e1f57043a31834e3f6dccf63a0bf','Compose 文本文件，下载后可直接查看'],
         dockerSteps:'# 1. 导入离线镜像\ndocker load -i feeders-0.1.7-image.tar.gz\n# 2. 把视频放进 ./media 后启动\ndocker compose -f Feeders-docker-compose.yml up -d',
         tip:'启动后打开 http://<NAS-IP>:8388。独立 Docker 默认把当前目录 ./media 只读挂载到容器 /media，在应用里添加 /media 即可浏览；Intel 核显可在 yml 中按需开启 /dev/dri。',
         license:'Feeders 仓库公开源码，打包清单版本为 0.1.7；安装与使用请遵守仓库说明。'
@@ -616,7 +617,7 @@
       document.getElementById('panel-overview').innerHTML =
         '<div class="detail-hero"><h4>'+a.tagline+'</h4><p>'+a.desc+'</p><div class="dl-row" style="margin:20px 0 0"><a class="btn btn-blue" data-asset-for="'+key+'" data-asset-kind="fpk" href="'+baseUrl(a)+encodeURIComponent(a.fpk)+'">下载飞牛 FPK ↓</a><a class="btn btn-ghost" href="'+GH(a.repo)+'" target="_blank" rel="noopener">GitHub 源码 ↗</a></div></div>'+
         '<div class="meta-strip">'+a.meta.map(m=>'<div class="meta-box"><span>'+m[0]+'</span><b>'+m[1]+'</b></div>').join('')+'</div>'+
-        '<div class="feat-grid">'+a.feats.map(f=>'<div class="feat"><div class="feat-icon">'+icon(f[0])+'</div><h5>'+f[1]+'</h5><p>'+f[2]+'</p></div>').join('')+'</div>'+(a.credit?'<div class="tip-note" style="margin-top:16px"><b>出处备注：</b>'+a.credit+'</div>':'');
+        '<div class="feat-grid">'+a.feats.map(f=>'<div class="feat"><div class="feat-icon">'+icon(f[0])+'</div><h5>'+f[1]+'</h5><p>'+f[2]+'</p></div>').join('')+'</div>'+(a.credit?'<div class="tip-note" style="margin-top:16px"><b>出处备注：</b>'+a.credit+'</div>':'')+(a.plugins?'<div class="tip-note" style="margin-top:14px"><b>插件生态与二次开发：</b>11 款插件源码、可直接上传安装的 zip 包和开发文档都在独立插件仓库。<div class="dl-row" style="margin-top:12px"><a class="btn btn-blue" href="'+a.plugins.repo+'" target="_blank" rel="noopener">插件仓库 ↗</a><a class="btn btn-ghost" href="'+a.plugins.guide+'" target="_blank" rel="noopener">插件开发指南</a><a class="btn btn-ghost" href="'+a.plugins.aiSpec+'" target="_blank" rel="noopener">AI 开发规范</a><a class="btn btn-ghost" href="'+a.plugins.release+'" target="_blank" rel="noopener">下载插件 zip</a></div></div>':'');
 
       document.getElementById('panel-shots').innerHTML =
         '<div class="sec-sub" style="margin:0 0 20px">点击任意截图可放大查看原图比例。手机上可左右滑动浏览。</div><div class="shots-rail">'+
