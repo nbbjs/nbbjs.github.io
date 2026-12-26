@@ -548,7 +548,7 @@
         ],
         fpk:'MemoPad-v2.3.11-x86.fpk', image:'memopad-2.3.11-image.tar.gz', yml:'MemoPad-docker-compose.yml',
         sizes:['56.2 MiB','56.1 MiB','637 B'],
-        hashes:['0e906cb2db75c427196cc102730a6589b6416863efd9122e552e1cfe63d2f6c3','7f37005f1904bea99855fc7665a3ea24c903846a588b3848a2e2f09c9a094bd0','Compose 文本文件，下载后可直接查看'],
+        hashes:['3a5c2b00e57e38385c77a35fc90bee59e3056a510339dfa39b645e7718fc4752','7f37005f1904bea99855fc7665a3ea24c903846a588b3848a2e2f09c9a094bd0','Compose 文本文件，下载后可直接查看'],
         dockerSteps:'# 1. 导入离线镜像\ndocker load -i memopad-2.3.11-image.tar.gz\n# 2. 用同目录的 yml 启动\ndocker compose -f MemoPad-docker-compose.yml up -d',
         tip:'启动后打开 http://<NAS-IP>:3000。便签库与附件都在当前目录的 ./data 中，定期备份这一份就够；./plugins 用于放置扩展插件。',
         credit:'小米和 OPPO 便签导入参考了「弄文笔记」的代码，在此致谢。',
@@ -576,7 +576,7 @@
         ],
         fpk:'Feeders-v0.1.7-x86.fpk', image:'feeders-0.1.7-image.tar.gz', yml:'Feeders-docker-compose.yml',
         sizes:['212.4 MiB','213.9 MiB','902 B'],
-        hashes:['bea57da0f825f9f21b1698d73f23a1c76449de76da8e895802fbb2be8a0f7183','fbc320769b02a7459b1bf4165a1a11e62270e1f57043a31834e3f6dccf63a0bf','Compose 文本文件，下载后可直接查看'],
+        hashes:['527051db1dd45be1346bf4b48ec16e9237204e77bf143fb5d3540b88899e588e','fbc320769b02a7459b1bf4165a1a11e62270e1f57043a31834e3f6dccf63a0bf','Compose 文本文件，下载后可直接查看'],
         dockerSteps:'# 1. 导入离线镜像\ndocker load -i feeders-0.1.7-image.tar.gz\n# 2. 把视频放进 ./media 后启动\ndocker compose -f Feeders-docker-compose.yml up -d',
         tip:'启动后打开 http://<NAS-IP>:8388。独立 Docker 默认把当前目录 ./media 只读挂载到容器 /media，在应用里添加 /media 即可浏览；Intel 核显可在 yml 中按需开启 /dev/dri。',
         license:'Feeders 仓库公开源码，打包清单版本为 0.1.7；安装与使用请遵守仓库说明。'
