@@ -547,8 +547,8 @@
           ['plugin','可插拔扩展','内置博客、文件柜、导航、保险箱、目标打卡，以及 Markdown、小米与 OPPO 便签导入。']
         ],
         fpk:'MemoPad-v2.3.11-x86.fpk', image:'memopad-2.3.11-image.tar.gz', yml:'MemoPad-docker-compose.yml',
-        sizes:['56.2 MiB','56.1 MiB','637 B'],
-        hashes:['3a5c2b00e57e38385c77a35fc90bee59e3056a510339dfa39b645e7718fc4752','7f37005f1904bea99855fc7665a3ea24c903846a588b3848a2e2f09c9a094bd0','Compose 文本文件，下载后可直接查看'],
+        sizes:['56.35 MiB','56.1 MiB','637 B'],
+        hashes:['c849ab0b6d5148a31965bb6784f3f3f3a66e8d59654c7b51c82591aebb9ae674','7f37005f1904bea99855fc7665a3ea24c903846a588b3848a2e2f09c9a094bd0','Compose 文本文件，下载后可直接查看'],
         dockerSteps:'# 1. 导入离线镜像\ndocker load -i memopad-2.3.11-image.tar.gz\n# 2. 用同目录的 yml 启动\ndocker compose -f MemoPad-docker-compose.yml up -d',
         tip:'启动后打开 http://<NAS-IP>:3000。便签库与附件都在当前目录的 ./data 中，定期备份这一份就够；./plugins 用于放置扩展插件。',
         credit:'小米和 OPPO 便签导入参考了「弄文笔记」的代码，在此致谢。',
@@ -575,8 +575,8 @@
           ['lock','安全与目录授权','安装向导设置访问密码（PBKDF2 哈希存储）；飞牛共享目录授权与白名单校验双重把关。']
         ],
         fpk:'Feeders-v0.1.7-x86.fpk', image:'feeders-0.1.7-image.tar.gz', yml:'Feeders-docker-compose.yml',
-        sizes:['212.4 MiB','213.9 MiB','902 B'],
-        hashes:['527051db1dd45be1346bf4b48ec16e9237204e77bf143fb5d3540b88899e588e','fbc320769b02a7459b1bf4165a1a11e62270e1f57043a31834e3f6dccf63a0bf','Compose 文本文件，下载后可直接查看'],
+        sizes:['212.42 MiB','213.9 MiB','902 B'],
+        hashes:['6aedd30662db84fadff62e1b52e2649012bc63f13640538e077324b977c16f0a','fbc320769b02a7459b1bf4165a1a11e62270e1f57043a31834e3f6dccf63a0bf','Compose 文本文件，下载后可直接查看'],
         dockerSteps:'# 1. 导入离线镜像\ndocker load -i feeders-0.1.7-image.tar.gz\n# 2. 把视频放进 ./media 后启动\ndocker compose -f Feeders-docker-compose.yml up -d',
         tip:'启动后打开 http://<NAS-IP>:8388。独立 Docker 默认把当前目录 ./media 只读挂载到容器 /media，在应用里添加 /media 即可浏览；Intel 核显可在 yml 中按需开启 /dev/dri。',
         license:'Feeders 仓库公开源码，打包清单版本为 0.1.7；安装与使用请遵守仓库说明。'
