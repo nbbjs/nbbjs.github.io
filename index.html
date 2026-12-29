@@ -715,25 +715,67 @@
 
     // 自动同步 GitHub 最新 Release（失败时保留 HTML 中已写死的准确地址）
     const latestMap={};
+    function fmtAssetSize(bytes){
+      if(!bytes && bytes!==0) return '';
+      return bytes >= 1048576 ? (bytes/1048576).toFixed(2)+' MiB' : Math.max(1,Math.round(bytes/1024))+' KiB';
+    }
+    function shaFromDigest(dg, fallback){
+      return (dg && dg.indexOf('sha256:')===0) ? dg.slice(7) : fallback;
+    }
+    function applyReleaseToApp(key, d){
+      const a = APPS[key]; if(!a || !d || !Array.isArray(d.assets)) return null;
+      const fpks = d.assets.filter(x=>x.name.endsWith('.fpk') && !x.name.includes('-fix'));
+      // 优先标准名 *-x86.fpk；只有一个 .fpk 时自然选它
+      const fpk = fpks.find(x=>x.name.endsWith('-x86.fpk')) || fpks[0];
+      const img = d.assets.find(x=>x.name.endsWith('-image.tar.gz'));
+      const yml = d.assets.find(x=>x.name.endsWith('-docker-compose.yml'));
+      const map = {
+        fpk: fpk ? fpk.browser_download_url : null,
+        image: img ? img.browser_download_url : null,
+        yml: yml ? yml.browser_download_url : null
+      };
+      if(d.tag_name){
+        a.tag = d.tag_name; a.version = d.tag_name;
+        (a.meta||[]).forEach(m=>{ if(m[0]==='当前版本') m[1]=d.tag_name; });
+      }
+      if(fpk){
+        a.fpk = fpk.name; a.sizes[0] = fmtAssetSize(fpk.size);
+        a.hashes[0] = shaFromDigest(fpk.digest, a.hashes[0]);
+      }
+      if(img){
+        a.image = img.name; a.sizes[1] = fmtAssetSize(img.size);
+        a.hashes[1] = shaFromDigest(img.digest, a.hashes[1]);
+        if(a.dockerSteps) a.dockerSteps = a.dockerSteps.replace(/docker load -i\s+[^\s]+/, 'docker load -i '+img.name);
+      }
+      if(yml){ a.yml = yml.name; a.sizes[2] = fmtAssetSize(yml.size); }
+      latestMap[key] = map;
+      return map;
+    }
     function bindLatestLinks(root){
       root.querySelectorAll('[data-asset-for]').forEach(link=>{
         const key=link.dataset.assetFor, kind=link.dataset.assetKind, cached=(latestMap[key]&&latestMap[key][kind]);
         if(cached) link.href=cached;
       });
     }
+    function refreshVisibleLinks(key, map){
+      if(map.fpk) document.querySelectorAll('[data-asset-for="'+key+'"]').forEach(el=>{if(el.dataset.assetKind==='fpk')el.href=map.fpk;});
+      if(map.image) document.querySelectorAll('[data-asset-for="'+key+'"][data-asset-kind="image"]').forEach(el=>el.href=map.image);
+      if(map.yml) document.querySelectorAll('[data-asset-for="'+key+'"][data-asset-kind="yml"]').forEach(el=>el.href=map.yml);
+      document.querySelectorAll('[data-card-version="'+key+'"]').forEach(el=>el.textContent=APPS[key].tag);
+      if(typeof dlg!=='undefined' && dlg && dlg.open && currentApp===key){
+        const activeTab=document.querySelector('[data-dlg-tab].active');
+        const activeMode=document.querySelector('[data-install-mode].active');
+        renderDialog(key, activeTab?activeTab.dataset.dlgTab:'overview');
+        applyMode(activeMode?activeMode.dataset.installMode:'fpk');
+      }
+    }
     async function syncLatest(key){
       try{
         const r=await fetch('https://api.github.com/repos/nbbjs/'+key+'/releases/latest',{headers:{'Accept':'application/vnd.github+json'}});
         if(!r.ok) return; const d=await r.json();
-        if(!d || !Array.isArray(d.assets)) return;
-        const map={fpk:null,image:null,yml:null};
-        d.assets.forEach(a=>{if(a.name.endsWith('.fpk'))map.fpk=a.browser_download_url;else if(a.name.endsWith('-image.tar.gz'))map.image=a.browser_download_url;else if(a.name.endsWith('-docker-compose.yml'))map.yml=a.browser_download_url;});
-        latestMap[key]=map;
-        if(map.fpk) document.querySelectorAll('[data-asset-for="'+key+'"]').forEach(el=>{if(el.dataset.assetKind==='fpk')el.href=map.fpk;});
-        if(map.image) document.querySelectorAll('[data-asset-for="'+key+'"][data-asset-kind="image"]').forEach(el=>el.href=map.image);
-        if(map.yml) document.querySelectorAll('[data-asset-for="'+key+'"][data-asset-kind="yml"]').forEach(el=>el.href=map.yml);
-        if(d.tag_name) document.querySelectorAll('[data-card-version="'+key+'"]').forEach(el=>el.textContent=d.tag_name);
-      }catch(e){/* 离线或 API 限流时静默使用固定版本链接 */}
+        const map = applyReleaseToApp(key, d);
+        if(map) refreshVisibleLinks(key, map);
+      }catch(e){/* 离线或 API 限流时静默使用静态兜底值 */}
     }
     syncLatest('memopad'); syncLatest('feeders');
     window.addEventListener('hashchange',()=>{
